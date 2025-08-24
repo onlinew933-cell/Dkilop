@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Finance Committee</title>
+    <style>
+        body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;margin:0;background-color:#f0f2f5;color:#333}.page-container{max-width:1200px;margin:0 auto;padding:15px}.header{background-color:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,.1);margin-bottom:20px}.title{text-align:center;font-size:2.5em;font-weight:700;color:#1a5276;text-shadow:2px 2px 0 #bdc3c7,3px 3px 0 #7f8c8d}.view{display:none;background-color:#fff;padding:25px;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,.1);animation:fadeIn .5s}.view.active{display:block}@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.view h3{margin-top:0;color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px}#menu-view ul{list-style-type:none;padding:0}#menu-view ul li{padding:20px;background-color:#2c3e50;color:#fff;margin-bottom:10px;border-radius:8px;cursor:pointer;font-size:1.1em;font-weight:700;text-align:center;transition:background-color .3s,transform .2s}#menu-view ul li:hover{background-color:#34495e;transform:scale(1.02)}#menu-view ul li.menu-item-dark{background-color:#1B2631}#menu-view ul li.menu-item-dark:hover{background-color:#17202A}.form-group{margin-bottom:15px}.form-group label{display:block;margin-bottom:5px;font-weight:700}.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:4px;box-sizing:border-box;font-size:1em}.btn{display:block;width:100%;padding:12px 15px;border:none;border-radius:4px;cursor:pointer;font-size:1.1em;margin-top:10px;box-sizing:border-box}.btn-primary{background-color:#3498db;color:#fff}.btn-secondary{background-color:#95a5a6;color:#fff}.action-buttons .btn{display:inline-block;width:auto;padding:8px 12px;font-size:.9em;margin-right:5px}.btn-danger{background-color:#e74c3c;color:#fff}.btn-edit{background-color:#f39c12;color:#fff}.table-container{overflow-x:auto}.search-box{margin-bottom:15px;width:100%}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{padding:12px;border:1px solid #ddd;text-align:left}th{background-color:#ecf0f1;font-weight:700}tr:nth-child(even){background-color:#f9f9f9}
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        <div class="header">
+            <h1 class="title">FINANCE COMMITTEE</h1>
+        </div>
+        
+        <div id="menu-view" class="view">
+            <h3>Admin Menu</h3>
+            <ul id="menu">
+                <li data-view="registration">REGISTRATION</li>
+                <li data-view="committee-group">COMMITTEE GROUP</li>
+                <li data-view="members">MEMBERS</li>
+                <li data-view="committee-received" class="menu-item-dark">COMMITTEE RECEIVED</li>
+                <li data-view="pay-request" class="menu-item-dark">PAY REQUEST</li>
+                <li data-view="add-notice">ADD NOTICE</li>
+                <li data-view="finance-data">FINANCE DATA</li>
+            </ul>
+        </div>
+
+        <div id="registration" class="view">
+            <h3>Registration Form</h3>
+            <form id="registrationForm">
+                <input type="hidden" id="regEditId">
+                <div class="form-group"><label for="name">NAME</label><input type="text" id="name" required></div>
+                <div class="form-group"><label for="idNo">ID NO.</label><input type="text" id="idNo" required></div>
+                <div class="form-group"><label for="mobileNo">MOBILE NO.</label><input type="tel" id="mobileNo" required></div>
+                <div class="form-group"><label for="password">PASSWORD</label><input type="password" id="password" required></div>
+                <div class="form-group"><label for="confirmPassword">CONFIRM PASSWORD</label><input type="password" id="confirmPassword" required></div>
+                <button type="submit" class="btn btn-primary">SAVE REGISTRATION</button>
+                <button type="button" class="btn btn-secondary back-btn">BACK</button>
+            </form>
+            <hr>
+            <h3>Registered Members</h3>
+            <input type="text" id="regSearch" class="form-group search-box" placeholder="Search...">
+            <div class="table-container">
+                <table id="registrationTable">
+                    <thead><tr><th>NAME</th><th>ID NO.</th><th>MOBILE NO.</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="committee-group" class="view">
+            <h3>Committee Group Form</h3>
+            <form id="committeeGroupForm">
+                <input type="hidden" id="groupEditId">
+                <div class="form-group"><label for="communityName">COMMUNITY NAME</label><input type="text" id="communityName" required></div>
+                <div class="form-group"><label for="startDate">START DATE</label><input type="date" id="startDate" required></div>
+                <div class="form-group"><label for="totalAmount">TOTAL AMOUNT</label><input type="number" id="totalAmount" required></div>
+                <div class="form-group"><label for="shareValue">SHARE VALUE</label><input type="number" id="shareValue" required></div>
+                <div class="form-group"><label for="closingDate">CLOSING DATE</label><input type="date" id="closingDate" required></div>
+                <button type="submit" class="btn btn-primary">SAVE GROUP</button>
+                <button type="button" class="btn btn-secondary back-btn">BACK</button>
+            </form>
+            <hr>
+            <h3>Committee Groups</h3>
+            <input type="text" id="groupSearch" class="form-group search-box" placeholder="Search...">
+            <div class="table-container">
+                <table id="committeeGroupTable">
+                    <thead><tr><th>NAME</th><th>START DATE</th><th>AMOUNT</th><th>SHARE</th><th>CLOSING</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="members" class="view">
+            <h3>Add Member to Group</h3>
+            <form id="membersForm">
+                 <input type="hidden" id="memberEditId">
+                <div class="form-group"><label for="memberName">NAME</label><select id="memberName" required></select></div>
+                <div class="form-group"><label for="memberCommitteeGroup">COMMITTEE GROUP</label><select id="memberCommitteeGroup" required></select></div>
+                <button type="submit" class="btn btn-primary">ADD MEMBER</button>
+                <button type="button" class="btn btn-secondary back-btn">BACK</button>
+            </form>
+            <hr>
+            <h3>Group Members</h3>
+             <input type="text" id="memberSearch" class="form-group search-box" placeholder="Search...">
+            <div class="table-container">
+                <table id="membersTable">
+                    <thead><tr><th>NAME</th><th>COMMITTEE GROUP</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="committee-received" class="view">
+             <h3>Committee Received Form</h3>
+            <form id="committeeReceivedForm">
+                <input type="hidden" id="receivedEditId">
+                <div class="form-group"><label for="receivedSerialNo">SERIAL NO.</label><input type="text" id="receivedSerialNo" required></div>
+                <div class="form-group"><label for="receivedName">NAME</label><select id="receivedName" required></select></div>
+                <div class="form-group"><label for="receivedGroup">COMMITTEE GROUP</label><select id="receivedGroup" required></select></div>
+                <div class="form-group"><label for="committeeAmount">COMMITTEE AMOUNT</label><input type="number" id="committeeAmount" required></div>
+                <div class="form-group"><label for="lossAmount">LOSS AMOUNT</label><input type="number" id="lossAmount" required></div>
+                <div class="form-group"><label for="receivedAmount">RECEIVED AMOUNT</label><input type="number" id="receivedAmount" required></div>
+                <div class="form-group"><label for="receivedDate">DATE</label><input type="date" id="receivedDate" required></div>
+                <div class="form-group"><label for="payableComplete">PAYABLE COMPLETE</label><input type="text" id="payableComplete" required></div>
+                <div class="form-group">
+                    <label for="receivedPaymentStatus">PAYMENT STATUS</label>
+                    <select id="receivedPaymentStatus" required>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                        <option value="On Hold">On Hold</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">SAVE</button>
+                <button type="button" class="btn btn-secondary back-btn">BACK</button>
+            </form>
+            <hr>
+            <h3>Received Data</h3>
+             <input type="text" id="receivedSearch" class="form-group search-box" placeholder="Search...">
+            <div class="table-container">
+                <table id="committeeReceivedTable">
+                    <thead><tr><th>S.No.</th><th>NAME</th><th>GROUP</th><th>COMMITTEE AMT</th><th>LOSS AMT</th><th>RECEIVED AMT</th><th>DATE</th><th>PAYABLE</th><th>STATUS</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="pay-request" class="view">
+            <h3>Pay Request Form</h3>
+            <form id="payRequestForm">
+                <input type="hidden" id="payRequestEditId">
+                <div class="form-group"><label for="payRequestSerialNo">SERIAL NO.</label><input type="text" id="payRequestSerialNo" required></div>
+                <div class="form-group"><label for="payRequestName">NAME</label><select id="payRequestName" required></select></div>
+                <div class="form-group"><label for="payRequestGroup">COMMITTEE GROUP</label><select id="payRequestGroup" required></select></div>
+                <div class="form-group"><label for="payRequestShare">SHARE VALUE</label><input type="number" id="payRequestShare" required></div>
+                <div class="form-group"><label for="paymentAmount">PAYMENT AMOUNT</label><input type="number" id="paymentAmount" required></div>
+                <div class="form-group"><label for="benefits">BENEFITS</label><input type="text" id="benefits" required></div>
+                <div class="form-group"><label for="requestDate">REQUEST DATE</label><input type="date" id="requestDate" required></div>
+                <div class="form-group"><label for="dueDate">DUE DATE</label><input type="date" id="dueDate" required></div>
+                <div class="form-group">
+                    <label for="payRequestPaymentStatus">PAYMENT STATUS</label>
+                    <select id="payRequestPaymentStatus" required>
+                        <option value="Pending">Pending</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Rejected">Rejected</option>
+                        <option value="On Hold">On Hold</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">SEND REQUEST</button>
+                <button type="button" class="btn btn-secondary back-btn">BACK</button>
+            </form>
+             <hr>
+            <h3>Payment Requests</h3>
+             <input type="text" id="payRequestSearch" class="form-group search-box" placeholder="Search...">
+             <div class="table-container">
+                <table id="payRequestTable">
+                     <thead><tr><th>S.No.</th><th>NAME</th><th>GROUP</th><th>SHARE VALUE</th><th>PAYMENT AMT</th><th>BENEFITS</th><th>REQUEST DATE</th><th>DUE DATE</th><th>STATUS</th><th>Actions</th></tr></thead>
+                     <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="add-notice" class="view">
+             <h3>Add Notice</h3>
+            <form id="noticeForm">
+                <input type="hidden" id="noticeEditId">
+                <div class="form-group"><label for="noticeGroup">COMMITTEE GROUP (Optional, 'All' for everyone)</label><select id="noticeGroup"></select></div>
+                <div class="form-group"><label for="noticeMessage">SEND NOTES</label><textarea id="noticeMessage" rows="5" required></textarea></div>
+                <button type="submit" class="btn btn-primary">SEND MESSAGE</button>
+                <button type="button" class="btn btn-secondary back-btn">BACK</button>
+            </form>
+            <hr>
+            <h3>Sent Notices</h3>
+            <div class="table-container">
+                <table id="noticeTable">
+                    <thead><tr><th>GROUP</th><th>MESSAGE</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="finance-data" class="view">
+            <h3>FINANCE DATA</h3>
+            <p style="font-size: 1.5em; color: #7f8c8d; text-align: center; margin-top: 50px;">
+                Coming Soon...
+            </p>
+            <button type="button" class="btn btn-secondary back-btn">BACK</button>
+        </div>
+    </div>
+
+<script type="module">
+    // Import Firebase functions
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+    import { getDatabase, ref, set, get, onValue, push, remove, update } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-database.js";
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyDl6eSj5eRe4jgB3ha1DSZj_o2BcUra9Ms",
+      authDomain: "sameer-finance.firebaseapp.com",
+      databaseURL: "https://sameer-finance-default-rtdb.firebaseio.com",
+      projectId: "sameer-finance",
+      storageBucket: "sameer-finance.appspot.com",
+      messagingSenderId: "1037462876602",
+      appId: "1:1037462876602:web:f1bfb415af3175e2c9ed83"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+
+    // Global cache for dropdown data
+    let registrationsCache = {};
+    let groupsCache = {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const views = document.querySelectorAll('.view');
+        const menuItems = document.querySelectorAll('#menu li[data-view]');
+        const backButtons = document.querySelectorAll('.back-btn');
+
+        function showView(viewId) {
+            views.forEach(view => view.classList.remove('active'));
+            const activeView = document.getElementById(viewId);
+            if (activeView) {
+                activeView.classList.add('active');
+            }
+        }
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', () => {
+                showView(item.dataset.view);
+            });
+        });
+
+        backButtons.forEach(btn => btn.addEventListener('click', () => showView('menu-view')));
+        
+        // --- DATA RENDERING LOGIC (Using Firebase) ---
+        
+        function setupRealtimeListener(dbKey, renderFunction) {
+            const dbRef = ref(database, dbKey);
+            onValue(dbRef, (snapshot) => {
+                const data = snapshot.val() || {};
+                // Cache data for dropdowns
+                if (dbKey === 'registrations') registrationsCache = data;
+                if (dbKey === 'committeeGroups') groupsCache = data;
+
+                // Update dropdowns whenever their source data changes
+                populateDropdown('memberName', registrationsCache, 'name');
+                populateDropdown('memberCommitteeGroup', groupsCache, 'communityName');
+                populateDropdown('receivedName', registrationsCache, 'name');
+                populateDropdown('receivedGroup', groupsCache, 'communityName');
+                populateDropdown('payRequestName', registrationsCache, 'name');
+                populateDropdown('payRequestGroup', groupsCache, 'communityName');
+                populateDropdown('noticeGroup', groupsCache, 'communityName', true);
+
+                renderFunction(data);
+            });
+        }
+
+        function renderTable(data, tableId, columns, searchInputId) {
+            const tableBody = document.querySelector(`#${tableId} tbody`);
+            const searchTerm = document.getElementById(searchInputId) ? document.getElementById(searchInputId).value.toLowerCase() : '';
+            tableBody.innerHTML = '';
+            
+            const filteredData = Object.entries(data).filter(([key, item]) => 
+                Object.values(item).some(val => 
+                    String(val).toLowerCase().includes(searchTerm)
+                )
+            );
+
+            filteredData.forEach(([key, item]) => {
+                const row = document.createElement('tr');
+                columns.forEach(col => {
+                    const cell = document.createElement('td');
+                    let value = item[col.key] || '';
+                    
+                    if (['memberName', 'receivedName', 'payRequestName'].includes(col.key)) {
+                        const member = registrationsCache[value];
+                        value = member ? member.name : 'N/A';
+                    } else if (['memberCommitteeGroup', 'receivedGroup', 'payRequestGroup', 'noticeGroup'].includes(col.key)) {
+                        if (value === 'all') {
+                            value = 'All Groups';
+                        } else {
+                            const group = groupsCache[value];
+                            value = group ? group.communityName : 'N/A';
+                        }
+                    }
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+                const actionsCell = document.createElement('td');
+                actionsCell.classList.add('action-buttons');
+                actionsCell.innerHTML = `
+                    <button class="btn btn-edit" data-key="${key}" data-db="${tableId.replace('Table', '')}">Edit</button>
+                    <button class="btn btn-danger" data-key="${key}" data-db="${tableId.replace('Table', '')}">Delete</button>
+                `;
+                row.appendChild(actionsCell);
+                tableBody.appendChild(row);
+            });
+        }
+
+        document.querySelector('.page-container').addEventListener('click', (e) => {
+            if (e.target.classList.contains('btn-danger')) {
+                const id = e.target.dataset.key;
+                const dbMap = { registration: 'registrations', committeeGroup: 'committeeGroups', members: 'members', committeeReceived: 'committeeReceived', payRequest: 'payRequests', notice: 'notices' };
+                const dbKey = dbMap[e.target.dataset.db];
+                deleteItem(dbKey, id);
+            }
+            if (e.target.classList.contains('btn-edit')) {
+                const id = e.target.dataset.key;
+                 const dbMap = { registration: 'registrations', committeeGroup: 'committeeGroups', members: 'members', committeeReceived: 'committeeReceived', payRequest: 'payRequests', notice: 'notices' };
+                const dbKey = dbMap[e.target.dataset.db];
+                editItem(dbKey, id);
+            }
+        });
+
+        async function deleteItem(dbKey, id) {
+            if (confirm('Are you sure you want to delete this item?')) {
+                try {
+                    await remove(ref(database, `${dbKey}/${id}`));
+                    alert('Item deleted successfully!');
+                } catch (error) {
+                    console.error("Error deleting item: ", error);
+                    alert('Failed to delete item.');
+                }
+            }
+        }
+        
+        async function editItem(dbKey, id) {
+            const snapshot = await get(ref(database, `${dbKey}/${id}`));
+            if (!snapshot.exists()) return;
+            const item = snapshot.val();
+
+            switch (dbKey) {
+                case 'registrations':
+                    showView('registration');
+                    document.getElementById('regEditId').value = id;
+                    document.getElementById('name').value = item.name;
+                    document.getElementById('idNo').value = item.idNo;
+                    document.getElementById('mobileNo').value = item.mobileNo;
+                    break;
+                case 'committeeGroups':
+                    showView('committee-group');
+                    document.getElementById('groupEditId').value = id;
+                    document.getElementById('communityName').value = item.communityName;
+                    document.getElementById('startDate').value = item.startDate;
+                    document.getElementById('totalAmount').value = item.totalAmount;
+                    document.getElementById('shareValue').value = item.shareValue;
+                    document.getElementById('closingDate').value = item.closingDate;
+                    break;
+                case 'members':
+                     showView('members');
+                     document.getElementById('memberEditId').value = id;
+                     document.getElementById('memberName').value = item.memberName;
+                     document.getElementById('memberCommitteeGroup').value = item.memberCommitteeGroup;
+                     break;
+                case 'committeeReceived':
+                    showView('committee-received');
+                    document.getElementById('receivedEditId').value = id;
+                    document.getElementById('receivedSerialNo').value = item.serialNo;
+                    document.getElementById('receivedName').value = item.receivedName;
+                    document.getElementById('receivedGroup').value = item.receivedGroup;
+                    document.getElementById('committeeAmount').value = item.committeeAmount;
+                    document.getElementById('lossAmount').value = item.lossAmount;
+                    document.getElementById('receivedAmount').value = item.receivedAmount;
+                    document.getElementById('receivedDate').value = item.receivedDate;
+                    document.getElementById('payableComplete').value = item.payableComplete;
+                    document.getElementById('receivedPaymentStatus').value = item.paymentStatus;
+                    break;
+                case 'payRequests':
+                    showView('pay-request');
+                    document.getElementById('payRequestEditId').value = id;
+                    document.getElementById('payRequestSerialNo').value = item.serialNo;
+                    document.getElementById('payRequestName').value = item.payRequestName;
+                    document.getElementById('payRequestGroup').value = item.payRequestGroup;
+                    document.getElementById('payRequestShare').value = item.payRequestShare;
+                    document.getElementById('paymentAmount').value = item.paymentAmount;
+                    document.getElementById('benefits').value = item.benefits;
+                    document.getElementById('requestDate').value = item.requestDate;
+                    document.getElementById('dueDate').value = item.dueDate;
+                    document.getElementById('payRequestPaymentStatus').value = item.paymentStatus;
+                    break;
+                case 'notices':
+                    showView('add-notice');
+                    document.getElementById('noticeEditId').value = id;
+                    document.getElementById('noticeGroup').value = item.noticeGroup;
+                    document.getElementById('noticeMessage').value = item.noticeMessage;
+                    break;
+            }
+        }
+
+        function populateDropdown(selectId, data, textField, addAllOption = false) {
+            const select = document.getElementById(selectId);
+            const currentValue = select.value;
+            select.innerHTML = '<option value="">-- Select --</option>';
+            if (addAllOption) {
+                select.innerHTML += '<option value="all">All Groups</option>';
+            }
+            for (const key in data) {
+                select.innerHTML += `<option value="${key}">${data[key][textField]}</option>`;
+            }
+            select.value = currentValue;
+        }
+
+        async function handleFormSubmit(e, dbKey, formDataFunction) {
+            e.preventDefault();
+            const { id, data } = formDataFunction();
+            try {
+                if (id) { // Update existing item
+                    await update(ref(database, `${dbKey}/${id}`), data);
+                    alert('Data updated successfully!');
+                } else { // Create new item
+                    const newRef = push(ref(database, dbKey));
+                    await set(newRef, data);
+                    alert('Data saved successfully!');
+                }
+                e.target.reset();
+                const hiddenIdInput = e.target.querySelector('input[type="hidden"]');
+                if (hiddenIdInput) hiddenIdInput.value = '';
+            } catch (error) {
+                console.error("Error saving data: ", error);
+                alert('Failed to save data.');
+            }
+        }
+        
+        // --- FORM SUBMISSION LISTENERS ---
+        document.getElementById('registrationForm').addEventListener('submit', (e) => {
+            const password = document.getElementById('password').value;
+            if (password !== document.getElementById('confirmPassword').value) {
+                alert('Passwords do not match!');
+                e.preventDefault(); return;
+            }
+            handleFormSubmit(e, 'registrations', () => ({
+                id: document.getElementById('regEditId').value,
+                data: { name: document.getElementById('name').value, idNo: document.getElementById('idNo').value, mobileNo: document.getElementById('mobileNo').value, password: password }
+            }));
+        });
+        
+        document.getElementById('committeeGroupForm').addEventListener('submit', (e) => handleFormSubmit(e, 'committeeGroups', () => ({
+            id: document.getElementById('groupEditId').value,
+            data: { communityName: document.getElementById('communityName').value, startDate: document.getElementById('startDate').value, totalAmount: document.getElementById('totalAmount').value, shareValue: document.getElementById('shareValue').value, closingDate: document.getElementById('closingDate').value }
+        })));
+
+        document.getElementById('membersForm').addEventListener('submit', (e) => handleFormSubmit(e, 'members', () => ({
+            id: document.getElementById('memberEditId').value,
+            data: { memberName: document.getElementById('memberName').value, memberCommitteeGroup: document.getElementById('memberCommitteeGroup').value }
+        })));
+        
+        document.getElementById('committeeReceivedForm').addEventListener('submit', (e) => handleFormSubmit(e, 'committeeReceived', () => ({
+             id: document.getElementById('receivedEditId').value,
+             data: { serialNo: document.getElementById('receivedSerialNo').value, receivedName: document.getElementById('receivedName').value, receivedGroup: document.getElementById('receivedGroup').value, committeeAmount: document.getElementById('committeeAmount').value, lossAmount: document.getElementById('lossAmount').value, receivedAmount: document.getElementById('receivedAmount').value, receivedDate: document.getElementById('receivedDate').value, payableComplete: document.getElementById('payableComplete').value, paymentStatus: document.getElementById('receivedPaymentStatus').value }
+        })));
+
+        document.getElementById('payRequestForm').addEventListener('submit', (e) => handleFormSubmit(e, 'payRequests', () => ({
+            id: document.getElementById('payRequestEditId').value,
+            data: { serialNo: document.getElementById('payRequestSerialNo').value, payRequestName: document.getElementById('payRequestName').value, payRequestGroup: document.getElementById('payRequestGroup').value, payRequestShare: document.getElementById('payRequestShare').value, paymentAmount: document.getElementById('paymentAmount').value, benefits: document.getElementById('benefits').value, requestDate: document.getElementById('requestDate').value, dueDate: document.getElementById('dueDate').value, paymentStatus: document.getElementById('payRequestPaymentStatus').value }
+        })));
+        
+        document.getElementById('noticeForm').addEventListener('submit', (e) => handleFormSubmit(e, 'notices', () => ({
+            id: document.getElementById('noticeEditId').value,
+            data: { noticeGroup: document.getElementById('noticeGroup').value, noticeMessage: document.getElementById('noticeMessage').value }
+        })));
+
+        // --- INITIALIZE LISTENERS & RENDER ---
+        const renderRegistrationTable = (data) => renderTable(data, 'registrationTable', [{key:'name'}, {key:'idNo'}, {key:'mobileNo'}], 'regSearch');
+        const renderCommitteeGroupTable = (data) => renderTable(data, 'committeeGroupTable', [{key:'communityName'}, {key:'startDate'}, {key:'totalAmount'}, {key:'shareValue'}, {key:'closingDate'}], 'groupSearch');
+        const renderMembersTable = (data) => renderTable(data, 'membersTable', [{key:'memberName'}, {key:'memberCommitteeGroup'}], 'memberSearch');
+        const renderCommitteeReceivedTable = (data) => renderTable(data, 'committeeReceivedTable', [{key:'serialNo'}, {key:'receivedName'}, {key:'receivedGroup'}, {key:'committeeAmount'}, {key:'lossAmount'}, {key:'receivedAmount'}, {key:'receivedDate'}, {key:'payableComplete'}, {key:'paymentStatus'}], 'receivedSearch');
+        const renderPayRequestTable = (data) => renderTable(data, 'payRequestTable', [{key:'serialNo'}, {key:'payRequestName'}, {key:'payRequestGroup'}, {key:'payRequestShare'}, {key:'paymentAmount'}, {key:'benefits'}, {key:'requestDate'}, {key:'dueDate'}, {key:'paymentStatus'}], 'payRequestSearch');
+        const renderNoticeTable = (data) => renderTable(data, 'noticeTable', [{key:'noticeGroup'}, {key:'noticeMessage'}], '');
+
+        setupRealtimeListener('registrations', renderRegistrationTable);
+        setupRealtimeListener('committeeGroups', renderCommitteeGroupTable);
+        setupRealtimeListener('members', renderMembersTable);
+        setupRealtimeListener('committeeReceived', renderCommitteeReceivedTable);
+        setupRealtimeListener('payRequests', renderPayRequestTable);
+        setupRealtimeListener('notices', renderNoticeTable);
+
+        document.getElementById('regSearch').addEventListener('keyup', () => renderRegistrationTable(registrationsCache));
+        document.getElementById('groupSearch').addEventListener('keyup', () => renderCommitteeGroupTable(groupsCache));
+        document.getElementById('memberSearch').addEventListener('keyup', () => { 
+            onValue(ref(database, 'members'), s => renderMembersTable(s.val() || {})) 
+        });
+        document.getElementById('receivedSearch').addEventListener('keyup', () => { 
+            onValue(ref(database, 'committeeReceived'), s => renderCommitteeReceivedTable(s.val() || {})) 
+        });
+        document.getElementById('payRequestSearch').addEventListener('keyup', () => { 
+            onValue(ref(database, 'payRequests'), s => renderPayRequestTable(s.val() || {})) 
+        });
+
+        showView('menu-view');
+    });
+</script>
+
+</body>
+</html>
